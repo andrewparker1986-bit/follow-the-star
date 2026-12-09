@@ -2496,7 +2496,7 @@ var N=["Far away in the East, some wise men looked up at the night sky. They saw
 "They found Jesus, with His mother Mary! Joseph was there too. The wise men bowed down to say thank you. They gave three presents. Gold, which is for a king. Frankincense, a sweet smelling gift. And myrrh, a special oil. The end! Tap Start over to go again."];
 var say=window.speechSynthesis,ac;
 function stopSay(){if(say)say.cancel();$("rd").textContent="🔊 Read to me"}
-function speak(t){if(!say)return;say.cancel();var parts=(typeof t=="string"?t:N[cur]).split(/(?<=[.!?])\s+/),p=pickVoice(),u;parts.forEach(function(s,k){var x=new SpeechSynthesisUtterance(s);if(p)x.voice=p;x.lang="en-US";x.rate=.9;x.pitch=1.05;if(k<parts.length-1)say.speak(x);else u=x});u.onend=u.onerror=function(){$("rd").textContent="🔊 Read to me"};say.speak(u);$("rd").textContent="⏹ Stop reading"}
+function speak(t){if(!say)return;say.cancel();var parts=(typeof t=="string"?t:N[cur]).match(/[^.!?]+[.!?]*/g).map(function(x){return x.trim()}).filter(Boolean),p=pickVoice(),u;parts.forEach(function(s,k){var x=new SpeechSynthesisUtterance(s);if(p)x.voice=p;x.lang="en-US";x.rate=.9;x.pitch=1.05;if(k<parts.length-1)say.speak(x);else u=x});u.onend=u.onerror=function(){$("rd").textContent="🔊 Read to me"};say.speak(u);$("rd").textContent="⏹ Stop reading"}
 // Voice quality ranking, best first:
 //  1. Microsoft Edge "Online (Natural)" neural voices (Ava, Jenny, Aria, Emma, Andrew, Brian...)
 //  2. Apple Premium, then Enhanced voices (Ava, Zoe, Evan, Samantha...) and any Siri voice
@@ -2546,7 +2546,7 @@ drawQR();
 var movie=false;
 $("qrbox2").innerHTML=$("qrbox").innerHTML;$("qrurl2").textContent=$("qrurl").textContent;$("endsvg").innerHTML=document.querySelector("#intro svg").innerHTML;
 function sl(ms){return new Promise(function(r){setTimeout(r,ms)})}
-function sayP(t){return new Promise(function(res){var n=t.split(" ").length,done=false,fin=function(){if(!done){done=true;res()}};if(!say){sl(n*450+1500).then(res);return}say.cancel();var parts=t.split(/(?<=[.!?])\s+/),p=pickVoice();parts.forEach(function(s,k){var x=new SpeechSynthesisUtterance(s);if(p)x.voice=p;x.lang="en-US";x.rate=.9;x.pitch=1.05;if(k==parts.length-1)x.onend=x.onerror=fin;say.speak(x)});setTimeout(fin,n*700+4000)})}
+function sayP(t){return new Promise(function(res){var n=t.split(" ").length,done=false,fin=function(){if(!done){done=true;res()}};if(!say){sl(n*450+1500).then(res);return}say.cancel();var parts=t.match(/[^.!?]+[.!?]*/g).map(function(x){return x.trim()}).filter(Boolean),p=pickVoice();parts.forEach(function(s,k){var x=new SpeechSynthesisUtterance(s);if(p)x.voice=p;x.lang="en-US";x.rate=.9;x.pitch=1.05;if(k==parts.length-1)x.onend=x.onerror=fin;say.speak(x)});setTimeout(fin,n*700+4000)})}
 var mvId=0,mvMusic=false;
 function alive(id){return movie&&id===mvId}
 function exitFull(){try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen()}catch(e){}}

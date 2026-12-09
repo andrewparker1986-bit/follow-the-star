@@ -33,7 +33,9 @@ h1{margin:6px 0 10px;font-size:clamp(36px,8vw,64px);line-height:1.02;font-weight
 .btn:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
 .feat{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 @media (min-width:820px){.feat{justify-content:flex-start}}
-.feat li{background:rgba(255,255,255,.13);border-radius:999px;padding:6px 14px;font-size:15px}
+.feat a{display:inline-flex;align-items:center;min-height:44px;background:rgba(255,255,255,.13);border:2px solid rgba(255,246,201,.45);border-radius:999px;padding:6px 16px;font-size:16px;color:var(--cream);text-decoration:none;cursor:pointer;touch-action:manipulation;transition:background .2s}
+.feat a:hover,.feat a:active{background:rgba(255,255,255,.25)}
+.feat a:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
 
 /* the star, its beam, and the gift with the tag */
 .scene{position:relative;width:min(360px,88vw);margin:0 auto;aspect-ratio:360/560}
@@ -77,7 +79,7 @@ h1{margin:6px 0 10px;font-size:clamp(36px,8vw,64px);line-height:1.02;font-weight
       <a class="btn" id="start" href="wise-men-journey.html">Start the journey →</a>
       <button class="btn alt" id="share" type="button">📤 Share link</button>
     </div>
-    <ul class="feat"><li>🗺️ 5-stop map</li><li>🎵 Christmas music</li><li>🔊 Read-aloud</li><li>🎬 Movie mode</li></ul>
+    <ul class="feat"><li><a href="wise-men-journey.html#start=map">🗺️ 5-stop map</a></li><li><a href="wise-men-journey.html#start=music">🎵 Christmas music</a></li><li><a href="wise-men-journey.html#start=read">🔊 Read-aloud</a></li><li><a href="wise-men-journey.html#start=movie">🎬 Movie mode</a></li></ul>
   </section>
 
   <section aria-label="Scan to open on another phone">

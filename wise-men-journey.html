@@ -75,6 +75,8 @@ body.movie #mus,body.movie #begin,body.movie #movie,body.movie .tools,body.movie
 #stopmv{display:none;position:fixed;top:calc(6px + env(safe-area-inset-top,0px));right:8px;z-index:25;font:inherit;font-weight:600;font-size:13px;line-height:1;min-height:36px;padding:4px 12px;border-radius:999px;border:2px solid #fff6c9;background:#2b2350;color:#fff6c9;cursor:pointer;touch-action:manipulation}
 body.movie #stopmv{display:block}
 #stopmv:focus-visible{outline:4px solid #ffd23f;outline-offset:2px}
+#tapgo{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(23,18,58,.72)}
+#tapgo button{font-size:clamp(20px,4vw,28px);padding:18px 36px;min-height:72px}
 .eb{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 #end{position:fixed;inset:0;z-index:15;background:linear-gradient(#1b1a5e,#5b3aa8 70%,#ff9e7a);display:none;align-items:center;justify-content:center;padding:16px;text-align:center}
 #end.show{display:flex}
@@ -2578,6 +2580,18 @@ $("srd").onclick=function(){if(say&&say.speaking)stopSay();else speak(stext())};
 $("sgo").onclick=function(){stopSay();sparkle();$("story").classList.remove("show");autoSay()};
 if(!say)$("srd").style.display="none";
 pos=0;place(0);show(0);
+// Shortcuts from the main page: #start=map | music | read | movie
+(function(){var m=(location.hash.match(/start=(map|music|read|movie)/)||[])[1];if(!m)return;
+try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+function enterMap(){var i=$("intro");i.classList.add("hide");i.style.display="none";$("story").classList.remove("show")}
+if(m=="map"){enterMap();return}
+var L={music:"🎵 Tap to start the music",read:"🔊 Tap to hear the story",movie:"🎬 Tap to play the movie"};
+var o=document.createElement("div");o.id="tapgo";o.innerHTML='<button class="go" type="button">'+L[m]+'</button>';document.body.appendChild(o);
+var b=o.querySelector("button");b.focus();
+b.onclick=function(){o.remove();
+ if(m=="music"){music(true);enterMap()}
+ else if(m=="read"){$("au").checked=true;$("begin").onclick()}
+ else runMovie()}})();
 </script>
 </body>
 </html>

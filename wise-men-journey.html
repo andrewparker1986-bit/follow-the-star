@@ -2493,14 +2493,32 @@ var N=["Far away in the East, some wise men looked up at the night sky. They saw
 var say=window.speechSynthesis,ac;
 function stopSay(){if(say)say.cancel();$("rd").textContent="🔊 Read to me"}
 function speak(t){if(!say)return;say.cancel();var parts=(typeof t=="string"?t:N[cur]).split(/(?<=[.!?])\s+/),p=pickVoice(),u;parts.forEach(function(s,k){var x=new SpeechSynthesisUtterance(s);if(p)x.voice=p;x.lang="en-US";x.rate=.9;x.pitch=1.05;if(k<parts.length-1)say.speak(x);else u=x});u.onend=u.onerror=function(){$("rd").textContent="🔊 Read to me"};say.speak(u);$("rd").textContent="⏹ Stop reading"}
-function rank(v){var n=v.name;return(/Natural|Neural|Online/i.test(n)?50:0)+(/Premium|Enhanced/i.test(n)?40:0)+(/Google (US|UK)/i.test(n)?30:0)+(/Samantha|Ava|Allison|Susan|Karen|Moira|Serena|Aria|Jenny|Libby|Sonia/i.test(n)?20:0)+(/en[-_]US/i.test(v.lang)?5:0)}
-function evs(){return say.getVoices().filter(function(v){return/^en/i.test(v.lang)}).sort(function(a,b){return rank(b)-rank(a)})}
+// Voice quality ranking, best first:
+//  1. Microsoft Edge "Online (Natural)" neural voices (Ava, Jenny, Aria, Emma, Andrew, Brian...)
+//  2. Apple Premium, then Enhanced voices (Ava, Zoe, Evan, Samantha...) and any Siri voice
+//  3. Google's cloud voices in Chrome ("Google US English")
+//  4. Android network voices, then ordinary system voices
+// Apple's novelty voices (Bubbles, Zarvox...) and robotic Eloquence voices are never picked.
+var JUNK=/Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Wobble|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Zarvox|Hysterical|Deranged|Pipe Organ|Fred|Ralph|Junior|Kathy|Princess|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|eSpeak|espeak/i;
+var WARM=["Ava","Jenny","Aria","Emma","Zoe","Samantha","Allison","Susan","Michelle","Libby","Sonia","Serena","Evan","Andrew","Brian","Nathan","Tom","Karen","Moira"];
+function rank(v){var n=v.name,r=0;
+if(JUNK.test(n))return-1000;
+if(/Natural/i.test(n))r+=120;if(/Neural/i.test(n))r+=110;
+if(/Premium/i.test(n))r+=100;else if(/Enhanced/i.test(n))r+=80;
+if(/Siri/i.test(n))r+=85;
+if(/^Google US English/i.test(n))r+=60;else if(/^Google UK English Female/i.test(n))r+=55;else if(/^Google/i.test(n))r+=45;
+if(/Online/i.test(n)&&!/Natural|Neural/i.test(n))r+=10;
+if(v.localService===false)r+=8;
+var w=WARM.findIndex(function(x){return new RegExp("\\b"+x+"\\b","i").test(n)});if(w>=0)r+=30-w;
+if(/en[-_]US/i.test(v.lang))r+=12;else if(/en[-_](GB|AU|IE|CA|NZ)/i.test(v.lang))r+=6;
+if(v.default)r+=2;return r}
+function evs(){var l=say.getVoices().filter(function(v){return/^en/i.test(v.lang)}).sort(function(a,b){return rank(b)-rank(a)}),ok=l.filter(function(v){return rank(v)>-1000});return ok.length?ok:l}
 function pickVoice(){var l=evs(),s=$("vc").value;return s=="auto"?l[0]:l.filter(function(v){return v.name==s})[0]||l[0]}
-function fillV(){if(!say)return;var c=$("vc").value;$("vc").innerHTML='<option value="auto">Best available</option>'+evs().map(function(v){return'<option value="'+v.name+'">'+v.name+'</option>'}).join("");$("vc").value=c}
+function fillV(){if(!say)return;var c=$("vc").value;var b=evs()[0];$("vc").innerHTML='<option value="auto">Best available'+(b?' ('+b.name.replace(/^Microsoft /,"").replace(/ - English.*$/,"").replace(/\s*Online \(Natural\)/," Natural")+')':'')+'</option>'+evs().map(function(v){return'<option value="'+v.name+'">'+v.name+'</option>'}).join("");$("vc").value=c}
 function autoSay(){if(movie)return;if($("au").checked)speak()}
 function sparkle(){if(!$("sn").checked)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=="suspended")ac.resume();var n=[1047,1319,1568,2093,2637,3136,2637,3951],t=ac.currentTime;n.forEach(function(f,k){var o=ac.createOscillator(),g=ac.createGain(),s=t+k*.07;o.type=k%2?"triangle":"sine";o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.12,s+.01);g.gain.exponentialRampToValueAtTime(.001,s+.5);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+.55)})}catch(e){}}
 $("rd").onclick=function(){if(say&&say.speaking)stopSay();else speak()};
-if(!say){$("rd").style.display="none";$("au").parentNode.style.display="none";$("vc").parentNode.style.display="none"}else{fillV();say.onvoiceschanged=fillV;$("vc").onchange=speak}
+if(!say){$("rd").style.display="none";$("au").parentNode.style.display="none";$("vc").parentNode.style.display="none"}else{fillV();say.onvoiceschanged=fillV;[300,1000,2500].forEach(function(t){setTimeout(fillV,t)});$("vc").onchange=speak}
 var trk=document.getElementById("trk"),useTrk=true;trk.onerror=function(){useTrk=false;if(mOn)music(true)};
 var mg,mOn=false,mT=0,mB=0,mTimer=0,BEAT=.8;
 var MEL=[[[659,1],[784,1],[659,1]],[[587,2],[523,1]],[[440,1],[523,1],[587,1]],[[523,3]],[[659,1],[784,1],[880,1]],[[784,2],[659,1]],[[587,1],[659,1],[587,1]],[[523,3]]];

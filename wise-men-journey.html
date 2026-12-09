@@ -23,6 +23,9 @@ h1{font-size:clamp(20px,3.2vw,30px);margin:10px 16px 4px;font-weight:600;text-al
 .on circle.b{fill:#ff7a59}
 .starglow{animation:pulse 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes pulse{50%{transform:scale(1.18)}}
+.floaty{animation:floaty 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes floaty{0%,100%{transform:translateY(4px) scale(1)}50%{transform:translateY(-10px) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.floaty{animation:none}}
 .tw{animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}
 #holy{opacity:0;transition:opacity .8s}
 #holy.show{opacity:1}
@@ -85,7 +88,7 @@ body.movie #stopmv{display:block}
 <div id="intro"><div class="ib"><h1 class="it">Follow the Star to Bethlehem!</h1>
 <svg viewBox="0 0 400 270" role="img" aria-label="Cartoon of Mary, Joseph and baby Jesus under a bright star">
 <polygon points="200,50 150,235 250,235" fill="#fff6c9" opacity=".16"/>
-<g transform="translate(200 50)"><g class="starglow"><circle r="40" fill="#fff6c9" opacity=".25"/><polygon points="0,-30 9,-10 30,-9 14,5 19,28 0,15 -19,28 -14,5 -30,-9 -9,-10" fill="#ffd23f" stroke="#fff6c9" stroke-width="4" stroke-linejoin="round"/></g></g>
+<g transform="translate(200 50)"><g class="floaty"><circle r="40" fill="#fff6c9" opacity=".25"/><polygon points="0,-30 9,-10 30,-9 14,5 19,28 0,15 -19,28 -14,5 -30,-9 -9,-10" fill="#ffd23f" stroke="#fff6c9" stroke-width="4" stroke-linejoin="round"/></g></g>
 <circle cx="40" cy="40" r="3" fill="#fff" class="tw"/><circle cx="350" cy="60" r="3" fill="#fff" class="tw"/><circle cx="90" cy="20" r="2" fill="#fff" class="tw"/><circle cx="320" cy="20" r="2.5" fill="#fff" class="tw"/>
 <ellipse cx="200" cy="255" rx="195" ry="26" fill="#b4694a"/>
 <path d="M62 258 Q66 152 100 140 Q134 152 138 258Z" fill="#3a74d9"/>

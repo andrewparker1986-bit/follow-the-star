@@ -11,10 +11,10 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17123a;--ink:#fff3d6;--card:#272058;--soft:#3a2f78;--accent:#b79bff;--accent2:#ff9272;--line:#4a3f8f}}
 :root[data-theme="dark"]{--bg:#17123a;--ink:#fff3d6;--card:#272058;--soft:#3a2f78;--accent:#b79bff;--accent2:#ff9272;--line:#4a3f8f}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
+html,body{min-height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font-family:"Fredoka","Trebuchet MS",system-ui,sans-serif;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent}
 h1{font-size:clamp(20px,3.2vw,30px);margin:10px 16px 4px;font-weight:600;text-align:center}
-#map{flex:1 1 auto;min-height:0;width:100%;max-height:58vh;display:block}
+#map{flex:0 0 auto;width:100%;height:auto;aspect-ratio:800/492;max-height:58vh;min-height:180px;display:block}
 .stop{cursor:pointer}
 .stop circle.b{transition:transform .2s}
 .stop:hover circle.b,.stop:focus circle.b{transform:scale(1.15)}
@@ -104,7 +104,7 @@ button{touch-action:manipulation}
 <div class="sp"><i>🎁</i><span class="tx">They found Jesus with Mary and Joseph, and gave Him gifts. Jesus is God’s gift of love to everyone!</span></div>
 <div class="sbtn"><button class="go back" id="srd">🔊 Read the story to me</button><button class="go" id="sgo">Follow the star! ⭐</button></div></div></div>
 <h1>⭐ Follow the Star! ⭐</h1>
-<svg id="map" viewBox="0 0 800 470" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of the wise men’s journey in five stops">
+<svg id="map" viewBox="0 0 800 492" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of the wise men’s journey in five stops">
 <defs>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1a5e"/><stop offset=".6" stop-color="#5b3aa8"/><stop offset="1" stop-color="#ff9e7a"/></linearGradient>
 <g id="camel">
@@ -122,7 +122,7 @@ button{touch-action:manipulation}
 <g fill="#fff" id="stars"></g>
 <circle cx="710" cy="60" r="26" fill="#fff6c9"/><circle cx="722" cy="52" r="24" fill="#3b2f8f" opacity=".0"/>
 <path d="M0 410 Q150 340 300 400 T600 390 T800 380 V470 H0Z" fill="#d68a5b"/>
-<path d="M0 440 Q200 390 380 435 T800 425 V470 H0Z" fill="#b4694a"/>
+<path d="M0 440 Q200 390 380 435 T800 425 V492 H0Z" fill="#b4694a"/>
 <!-- landmarks -->
 <g id="east"><path d="M45 385 L80 325 L115 385Z" fill="#ff6b6b"/><path d="M80 385 L66 385 L80 350 L94 385Z" fill="#7a2d4a"/><path d="M80 325 V305" stroke="#fff" stroke-width="3"/><path d="M80 305 L100 312 L80 318Z" fill="#ffd23f"/>
 <path d="M130 388 V345" stroke="#7a4a2a" stroke-width="7" stroke-linecap="round"/><ellipse cx="116" cy="342" rx="18" ry="7" fill="#3fae6a" transform="rotate(-25 116 342)"/><ellipse cx="144" cy="342" rx="18" ry="7" fill="#3fae6a" transform="rotate(25 144 342)"/><ellipse cx="130" cy="334" rx="16" ry="7" fill="#58c97f"/></g>
@@ -2538,7 +2538,7 @@ drawQR();
 function stext(){return[].map.call(document.querySelectorAll("#story .tx"),function(e){return e.textContent}).join(" ")}
 $("begin").onclick=function(){var i=$("intro");sparkle();if(pref()!="off")music(true);$("story").classList.add("show");i.classList.add("hide");setTimeout(function(){i.style.display="none"},650);stopSay();if($("au").checked)speak(stext())};
 $("srd").onclick=function(){if(say&&say.speaking)stopSay();else speak(stext())};
-$("sgo").onclick=function(){stopSay();sparkle();$("story").classList.remove("show");autoSay()};
+$("sgo").onclick=function(){stopSay();sparkle();$("story").classList.remove("show");window.scrollTo(0,0);autoSay()};
 if(!say)$("srd").style.display="none";
 pos=0;place(0);show(0);
 // Shortcuts from the main page: #start=map | music | read

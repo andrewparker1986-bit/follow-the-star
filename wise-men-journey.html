@@ -56,9 +56,9 @@ button.go.rd{background:var(--accent);padding:8px 20px;min-height:48px}
 .sp .tx{font-size:clamp(17px,2.7vw,25px);line-height:1.35}
 .sbtn{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
 #sgo{font-size:clamp(18px,3vw,26px);padding:14px 32px;min-height:58px}
-body{overflow-y:auto;padding-top:56px}
-#intro,#story{padding-top:calc(64px + env(safe-area-inset-top,0px))}
-#mus{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:10px;z-index:20;font:inherit;font-weight:600;font-size:16px;min-height:48px;padding:8px 18px;border-radius:999px;border:3px solid #fff6c9;background:#2b2350;color:#fff6c9;cursor:pointer;touch-action:manipulation}
+body{overflow-y:auto;padding-top:46px}
+#intro,#story{padding-top:calc(50px + env(safe-area-inset-top,0px))}
+#mus{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));right:8px;z-index:20;font:inherit;font-weight:600;font-size:13px;line-height:1;min-height:36px;padding:4px 12px;border-radius:999px;border:2px solid #fff6c9;background:#2b2350;color:#fff6c9;cursor:pointer;touch-action:manipulation}
 #mus[aria-pressed="true"]{background:#ff7a59;color:#fff}
 #mus:focus-visible{outline:4px solid #ffd23f;outline-offset:2px}
 .qr{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.12);border-radius:20px;padding:10px 14px;color:#fff6c9;text-align:left}
@@ -68,6 +68,10 @@ body{overflow-y:auto;padding-top:56px}
 button{touch-action:manipulation}
 @media (max-height:620px){.ib svg{max-height:34vh}}
 body.movie #mus,body.movie #begin,body.movie #movie,body.movie .tools,body.movie .nav{display:none}
+#stopmv{display:none;position:fixed;top:calc(6px + env(safe-area-inset-top,0px));right:8px;z-index:25;font:inherit;font-weight:600;font-size:13px;line-height:1;min-height:36px;padding:4px 12px;border-radius:999px;border:2px solid #fff6c9;background:#2b2350;color:#fff6c9;cursor:pointer;touch-action:manipulation}
+body.movie #stopmv{display:block}
+#stopmv:focus-visible{outline:4px solid #ffd23f;outline-offset:2px}
+.eb{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 #end{position:fixed;inset:0;z-index:15;background:linear-gradient(#1b1a5e,#5b3aa8 70%,#ff9e7a);display:none;align-items:center;justify-content:center;padding:16px;text-align:center}
 #end.show{display:flex}
 .ep{color:#fff6c9;font-size:clamp(20px,3.6vw,36px);margin:0}
@@ -76,6 +80,7 @@ body.movie #mus,body.movie #begin,body.movie #movie,body.movie .tools,body.movie
 </head>
 <body>
 <button id="mus" aria-pressed="false">🔇 Music off</button>
+<button id="stopmv" type="button">✕ Stop movie</button>
 <div id="intro"><div class="ib"><h1 class="it">Follow the Star to Bethlehem!</h1>
 <svg viewBox="0 0 400 270" role="img" aria-label="Cartoon of Mary, Joseph and baby Jesus under a bright star">
 <polygon points="200,50 150,235 250,235" fill="#fff6c9" opacity=".16"/>
@@ -94,7 +99,7 @@ body.movie #mus,body.movie #begin,body.movie #movie,body.movie .tools,body.movie
 <circle cx="200" cy="192" r="26" fill="#fff6c9" opacity=".7"/><ellipse cx="200" cy="212" rx="26" ry="12" fill="#fff"/><circle cx="200" cy="196" r="14" fill="#f6c9a0"/><path d="M193 196 Q196 199 199 196 M201 196 Q204 199 207 196" stroke="#2b2350" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="191" cy="201" r="3" fill="#ff9aa2" opacity=".7"/><circle cx="209" cy="201" r="3" fill="#ff9aa2" opacity=".7"/><path d="M197 203 Q200 206 203 203" stroke="#7a2d4a" stroke-width="2" fill="none" stroke-linecap="round"/>
 </svg>
 <button class="go" id="begin">Begin the journey ⭐</button><button class="go back" id="movie">🎬 Watch as a movie</button><div class="qr"><div id="qrbox"></div><div class="qt">Scan to open on your phone or tablet<br><a id="qrurl" href="#" target="_blank" rel="noopener"></a></div></div></div></div>
-<div id="end"><div class="ib"><h1 class="it">The End</h1><svg id="endsvg" viewBox="0 0 400 270" aria-hidden="true"></svg><p class="ep">Merry Christmas! Jesus is God’s gift of love to everyone.</p><div class="qr"><div id="qrbox2"></div><div class="qt">Play it yourself!<br><span id="qrurl2"></span></div></div></div></div>
+<div id="end"><div class="ib"><h1 class="it">The End</h1><svg id="endsvg" viewBox="0 0 400 270" aria-hidden="true"></svg><p class="ep">Merry Christmas! Jesus is God’s gift of love to everyone.</p><div class="eb"><button class="go" id="explore" type="button">🗺️ Explore the map myself</button><button class="go back" id="again" type="button">🎬 Watch again</button></div><div class="qr"><div id="qrbox2"></div><div class="qt">Play it yourself!<br><span id="qrurl2"></span></div></div></div></div>
 <div id="story"><div class="sb" role="dialog" aria-label="The Christmas story"><h2>The Christmas Story</h2>
 <div class="sp"><i>🏘️</i><span class="tx">Long ago, Mary and Joseph traveled to a little town called Bethlehem.</span></div>
 <div class="sp"><i>🌙</i><span class="tx">There was no room at the inn. So baby Jesus was born in a quiet stable and laid in a soft manger.</span></div>
@@ -2520,14 +2525,31 @@ var movie=false;
 $("qrbox2").innerHTML=$("qrbox").innerHTML;$("qrurl2").textContent=$("qrurl").textContent;$("endsvg").innerHTML=document.querySelector("#intro svg").innerHTML;
 function sl(ms){return new Promise(function(r){setTimeout(r,ms)})}
 function sayP(t){return new Promise(function(res){var n=t.split(" ").length,done=false,fin=function(){if(!done){done=true;res()}};if(!say){sl(n*450+1500).then(res);return}say.cancel();var parts=t.split(/(?<=[.!?])\s+/),p=pickVoice();parts.forEach(function(s,k){var x=new SpeechSynthesisUtterance(s);if(p)x.voice=p;x.lang="en-US";x.rate=.9;x.pitch=1.05;if(k==parts.length-1)x.onend=x.onerror=fin;say.speak(x)});setTimeout(fin,n*700+4000)})}
-async function runMovie(){movie=true;document.body.classList.add("movie");try{if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}catch(e){}
-sparkle();music(true);await sl(6500);
-var i=$("intro");i.classList.add("hide");setTimeout(function(){i.style.display="none"},650);$("story").classList.add("show");sparkle();await sayP(stext());await sl(1500);
+var mvId=0,mvMusic=false;
+function alive(id){return movie&&id===mvId}
+function exitFull(){try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen()}catch(e){}}
+async function runMovie(){var id=++mvId,saved=pref();mvMusic=mOn;movie=true;document.body.classList.add("movie");
+var i=$("intro");i.style.display="";i.classList.remove("hide");$("end").classList.remove("show");$("story").classList.remove("show");
+try{if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(function(){})}catch(e){}
+sparkle();music(true);try{if(saved)localStorage.setItem("wm-music",saved);else localStorage.removeItem("wm-music")}catch(e){}
+cancelAnimationFrame(anim);pos=0;cur=0;place(0);show(0);
+await sl(6500);if(!alive(id))return;
+i.classList.add("hide");setTimeout(function(){if(i.classList.contains("hide"))i.style.display="none"},650);$("story").classList.add("show");sparkle();await sayP(stext());if(!alive(id))return;await sl(1500);if(!alive(id))return;
 $("story").classList.remove("show");
-for(var k=0;k<5;k++){go(k);await sl(k==0?700:2900);await sayP(N[k].replace(" Tap Start over to go again.",""));await sl(2000)}
-$("end").classList.add("show");sparkle();await sl(12000)}
+for(var k=0;k<5;k++){go(k);await sl(k==0?700:2900);if(!alive(id))return;await sayP(N[k].replace(" Tap Start over to go again.",""));if(!alive(id))return;await sl(2000);if(!alive(id))return}
+$("end").classList.add("show");sparkle();finishMovie();$("explore").focus()}
+// leave movie mode and hand the map back to the person, at the stop the movie was on
+function finishMovie(){mvId++;movie=false;document.body.classList.remove("movie");exitFull();if(mOn!==mvMusic)music(mvMusic)}
+function stopMovie(){if(!movie)return;finishMovie();stopSay();cancelAnimationFrame(anim);pos=S[cur].l;place(pos);show(cur);
+var i=$("intro");i.classList.add("hide");i.style.display="none";$("story").classList.remove("show");$("end").classList.remove("show")}
 $("movie").onclick=runMovie;
-document.addEventListener("keydown",function(e){if(movie&&e.key=="Escape")location.reload()});
+$("stopmv").onclick=function(){stopMovie();$("nx").focus()};
+$("explore").onclick=function(){$("end").classList.remove("show");stopSay();go(0)};
+$("again").onclick=function(){runMovie()};
+// tapping a stop during the movie takes over: the movie stops and that stop opens
+$("stops").addEventListener("click",function(){if(movie)stopMovie()},true);
+$("stops").addEventListener("keydown",function(e){if(movie&&(e.key=="Enter"||e.key==" "))stopMovie()},true);
+document.addEventListener("keydown",function(e){if(movie&&e.key=="Escape")stopMovie()});
 function stext(){return[].map.call(document.querySelectorAll("#story .tx"),function(e){return e.textContent}).join(" ")}
 $("begin").onclick=function(){var i=$("intro");sparkle();if(pref()!="off")music(true);$("story").classList.add("show");i.classList.add("hide");setTimeout(function(){i.style.display="none"},650);stopSay();if($("au").checked)speak(stext())};
 $("srd").onclick=function(){if(say&&say.speaking)stopSay();else speak(stext())};

@@ -14,7 +14,16 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 html,body{min-height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font-family:"Fredoka","Trebuchet MS",system-ui,sans-serif;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent}
 h1{font-size:clamp(20px,3.2vw,30px);margin:10px 16px 4px;font-weight:600;text-align:center}
-#map{flex:0 0 auto;width:100%;height:auto;aspect-ratio:800/492;max-height:58vh;min-height:180px;display:block}
+#mapwrap{flex:0 0 auto;width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+#mapwrap::-webkit-scrollbar{display:none}
+#map{width:100%;height:auto;aspect-ratio:800/492;max-height:58vh;min-height:180px;display:block}
+#swipe{display:none;text-align:center;font-size:14px;opacity:.75;margin:4px 0 8px}
+/* Phones held upright: make the map tall, let it pan sideways and follow the caravan */
+@media (max-width:700px) and (orientation:portrait){
+ #mapwrap{position:sticky;top:0;z-index:5;box-shadow:0 6px 12px rgba(43,35,80,.25)}
+ #map{height:min(52vh,480px);width:calc(min(52vh,480px)*800/492);max-height:none;min-height:0}
+ #swipe{display:block}
+}
 .stop{cursor:pointer}
 .stop circle.b{transition:transform .2s}
 .stop:hover circle.b,.stop:focus circle.b{transform:scale(1.15)}
@@ -104,7 +113,7 @@ button{touch-action:manipulation}
 <div class="sp"><i>🎁</i><span class="tx">They found Jesus with Mary and Joseph, and gave Him gifts. Jesus is God’s gift of love to everyone!</span></div>
 <div class="sbtn"><button class="go back" id="srd">🔊 Read the story to me</button><button class="go" id="sgo">Follow the star! ⭐</button></div></div></div>
 <h1>⭐ Follow the Star! ⭐</h1>
-<svg id="map" viewBox="0 0 800 492" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of the wise men’s journey in five stops">
+<div id="mapwrap"><svg id="map" viewBox="0 0 800 492" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of the wise men’s journey in five stops">
 <defs>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1a5e"/><stop offset=".6" stop-color="#5b3aa8"/><stop offset="1" stop-color="#ff9e7a"/></linearGradient>
 <g id="camel">
@@ -140,7 +149,8 @@ button{touch-action:manipulation}
 <g id="stops"></g>
 <g id="star" transform="translate(80 300)"><g class="starglow"><circle r="34" fill="#fff6c9" opacity=".25"/><polygon points="0,-24 7,-8 24,-7 11,4 15,22 0,12 -15,22 -11,4 -24,-7 -7,-8" fill="#ffd23f" stroke="#fff6c9" stroke-width="3" stroke-linejoin="round"/></g></g>
 <g id="cara" transform="translate(80 392)"><use href="#camel" style="--c:#a66cff" transform="translate(-92 -52) scale(.6)"/><use href="#camel" style="--c:#ff6b6b" transform="translate(-52 -52) scale(.6)"/><use href="#camel" style="--c:#3fae6a" transform="translate(-12 -52) scale(.6)"/></g>
-</svg>
+</svg></div>
+<p id="swipe">👆 Swipe the map to look around</p>
 <div id="card" aria-live="polite">
 <h2 id="t"></h2>
 <div class="verse"><span id="v"></span><b id="r"></b></div>
@@ -2471,7 +2481,9 @@ if(i==3){g.querySelector("text:last-child").setAttribute("y",ty-12)}
 g.onclick=function(){go(i)};g.onkeydown=function(e){if(e.key=="Enter"||e.key==" "){e.preventDefault();go(i)}};
 $("stops").appendChild(g)});
 $("dots").innerHTML=S.map(function(){return"<i></i>"}).join("");
-function place(l){var p=full.getPointAtLength(l);$("cara").setAttribute("transform","translate("+(p.x+30)+" "+(p.y)+")");$("star").setAttribute("transform","translate("+(p.x-20)+" "+(p.y-100)+")")}
+function place(l){var p=full.getPointAtLength(l);$("cara").setAttribute("transform","translate("+(p.x+30)+" "+(p.y)+")");$("star").setAttribute("transform","translate("+(p.x-20)+" "+(p.y-100)+")");follow(p.x)}
+// keep the caravan in view when the map is wider than the screen
+function follow(x){var w=$("mapwrap"),m=$("map");if(!w||m.clientWidth<=w.clientWidth+2)return;w.scrollLeft=Math.max(0,x*m.clientWidth/800-w.clientWidth/2)}
 function show(i){var s=S[i];$("t").textContent=s.t;$("v").textContent=s.v;$("r").textContent=s.r;$("f").textContent=s.f;
 $("bk").disabled=i==0;$("nx").textContent=i==4?"Start over ↺":"Next stop →";
 [].forEach.call($("dots").children,function(d,k){d.className=k<=i?"on":""});
@@ -2538,7 +2550,8 @@ drawQR();
 function stext(){return[].map.call(document.querySelectorAll("#story .tx"),function(e){return e.textContent}).join(" ")}
 $("begin").onclick=function(){var i=$("intro");sparkle();if(pref()!="off")music(true);$("story").classList.add("show");i.classList.add("hide");setTimeout(function(){i.style.display="none"},650);stopSay();if($("au").checked)speak(stext())};
 $("srd").onclick=function(){if(say&&say.speaking)stopSay();else speak(stext())};
-$("sgo").onclick=function(){stopSay();sparkle();$("story").classList.remove("show");window.scrollTo(0,0);autoSay()};
+$("sgo").onclick=function(){stopSay();sparkle();$("story").classList.remove("show");window.scrollTo(0,0);place(pos);autoSay()};
+window.addEventListener("resize",function(){place(pos)});
 if(!say)$("srd").style.display="none";
 pos=0;place(0);show(0);
 // Shortcuts from the main page: #start=map | music | read

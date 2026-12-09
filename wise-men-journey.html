@@ -47,7 +47,7 @@ button.go.rd{background:var(--accent);padding:8px 20px;min-height:48px}
 #intro.hide{opacity:0;pointer-events:none}
 .ib{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;max-width:760px;width:100%}
 .it{margin:0;font-size:clamp(28px,6vw,56px);line-height:1.1;color:#fff6c9;text-shadow:0 3px 0 #2b2350}
-.ib svg{width:100%;max-height:50vh}
+.ib svg{width:100%;max-height:50vh;overflow:visible}
 #story{position:fixed;inset:0;z-index:9;background:linear-gradient(#1b1a5e,#5b3aa8);display:none;align-items:center;justify-content:center;padding:calc(12px + env(safe-area-inset-top,0px)) 14px calc(12px + env(safe-area-inset-bottom,0px))}
 #story.show{display:flex}
 .sb{max-width:740px;width:100%;max-height:100%;overflow:auto;background:#fff6df;color:#2b2350;border-radius:28px;padding:18px 22px;border:4px solid #ffd23f}
@@ -85,7 +85,7 @@ body.movie #stopmv{display:block}
 <div id="intro"><div class="ib"><h1 class="it">Follow the Star to Bethlehem!</h1>
 <svg viewBox="0 0 400 270" role="img" aria-label="Cartoon of Mary, Joseph and baby Jesus under a bright star">
 <polygon points="200,50 150,235 250,235" fill="#fff6c9" opacity=".16"/>
-<g class="starglow" transform="translate(200 38)"><circle r="40" fill="#fff6c9" opacity=".25"/><polygon points="0,-30 9,-10 30,-9 14,5 19,28 0,15 -19,28 -14,5 -30,-9 -9,-10" fill="#ffd23f" stroke="#fff6c9" stroke-width="4" stroke-linejoin="round"/></g>
+<g transform="translate(200 50)"><g class="starglow"><circle r="40" fill="#fff6c9" opacity=".25"/><polygon points="0,-30 9,-10 30,-9 14,5 19,28 0,15 -19,28 -14,5 -30,-9 -9,-10" fill="#ffd23f" stroke="#fff6c9" stroke-width="4" stroke-linejoin="round"/></g></g>
 <circle cx="40" cy="40" r="3" fill="#fff" class="tw"/><circle cx="350" cy="60" r="3" fill="#fff" class="tw"/><circle cx="90" cy="20" r="2" fill="#fff" class="tw"/><circle cx="320" cy="20" r="2.5" fill="#fff" class="tw"/>
 <ellipse cx="200" cy="255" rx="195" ry="26" fill="#b4694a"/>
 <path d="M62 258 Q66 152 100 140 Q134 152 138 258Z" fill="#3a74d9"/>

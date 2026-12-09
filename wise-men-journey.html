@@ -71,22 +71,13 @@ body{overflow-y:auto;padding-top:46px}
 .qt{font-size:clamp(14px,2.2vw,18px);line-height:1.35}.qt a{color:#ffd23f;word-break:break-all;font-size:.8em}
 button{touch-action:manipulation}
 @media (max-height:620px){.ib svg{max-height:34vh}}
-body.movie #mus,body.movie #begin,body.movie #movie,body.movie .tools,body.movie .nav{display:none}
-#stopmv{display:none;position:fixed;top:calc(6px + env(safe-area-inset-top,0px));right:8px;z-index:25;font:inherit;font-weight:600;font-size:13px;line-height:1;min-height:36px;padding:4px 12px;border-radius:999px;border:2px solid #fff6c9;background:#2b2350;color:#fff6c9;cursor:pointer;touch-action:manipulation}
-body.movie #stopmv{display:block}
-#stopmv:focus-visible{outline:4px solid #ffd23f;outline-offset:2px}
 #tapgo{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(23,18,58,.72)}
 #tapgo button{font-size:clamp(20px,4vw,28px);padding:18px 36px;min-height:72px}
-.eb{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-#end{position:fixed;inset:0;z-index:15;background:linear-gradient(#1b1a5e,#5b3aa8 70%,#ff9e7a);display:none;align-items:center;justify-content:center;padding:16px;text-align:center}
-#end.show{display:flex}
-.ep{color:#fff6c9;font-size:clamp(20px,3.6vw,36px);margin:0}
 #begin{font-size:clamp(20px,3.4vw,30px);padding:16px 40px;min-height:64px}
 </style>
 </head>
 <body>
 <button id="mus" aria-pressed="false">🔇 Music off</button>
-<button id="stopmv" type="button">✕ Stop movie</button>
 <div id="intro"><div class="ib"><h1 class="it">Follow the Star to Bethlehem!</h1>
 <svg viewBox="0 0 400 270" role="img" aria-label="Cartoon of Mary, Joseph and baby Jesus under a bright star">
 <polygon points="200,50 150,235 250,235" fill="#fff6c9" opacity=".16"/>
@@ -104,8 +95,7 @@ body.movie #stopmv{display:block}
 <path d="M148 218 L252 218 L240 252 L160 252Z" fill="#a8703a"/><ellipse cx="200" cy="216" rx="50" ry="12" fill="#ffd966"/>
 <circle cx="200" cy="192" r="26" fill="#fff6c9" opacity=".7"/><ellipse cx="200" cy="212" rx="26" ry="12" fill="#fff"/><circle cx="200" cy="196" r="14" fill="#f6c9a0"/><path d="M193 196 Q196 199 199 196 M201 196 Q204 199 207 196" stroke="#2b2350" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="191" cy="201" r="3" fill="#ff9aa2" opacity=".7"/><circle cx="209" cy="201" r="3" fill="#ff9aa2" opacity=".7"/><path d="M197 203 Q200 206 203 203" stroke="#7a2d4a" stroke-width="2" fill="none" stroke-linecap="round"/>
 </svg>
-<button class="go" id="begin">Begin the journey ⭐</button><button class="go back" id="movie">🎬 Watch as a movie</button><div class="qr"><div id="qrbox"></div><div class="qt">Scan to open on your phone or tablet<br><a id="qrurl" href="#" target="_blank" rel="noopener"></a></div></div></div></div>
-<div id="end"><div class="ib"><h1 class="it">The End</h1><svg id="endsvg" viewBox="0 0 400 270" aria-hidden="true"></svg><p class="ep">Merry Christmas! Jesus is God’s gift of love to everyone.</p><div class="eb"><button class="go" id="explore" type="button">🗺️ Explore the map myself</button><button class="go back" id="again" type="button">🎬 Watch again</button></div><div class="qr"><div id="qrbox2"></div><div class="qt">Play it yourself!<br><span id="qrurl2"></span></div></div></div></div>
+<button class="go" id="begin">Begin the journey ⭐</button><div class="qr"><div id="qrbox"></div><div class="qt">Scan to open on your phone or tablet<br><a id="qrurl" href="#" target="_blank" rel="noopener"></a></div></div></div></div>
 <div id="story"><div class="sb" role="dialog" aria-label="The Christmas story"><h2>The Christmas Story</h2>
 <div class="sp"><i>🏘️</i><span class="tx">Long ago, Mary and Joseph traveled to a little town called Bethlehem.</span></div>
 <div class="sp"><i>🌙</i><span class="tx">There was no room at the inn. So baby Jesus was born in a quiet stable and laid in a soft manger.</span></div>
@@ -2521,7 +2511,7 @@ if(v.default)r+=2;return r}
 function evs(){var l=say.getVoices().filter(function(v){return/^en/i.test(v.lang)}).sort(function(a,b){return rank(b)-rank(a)}),ok=l.filter(function(v){return rank(v)>-1000});return ok.length?ok:l}
 function pickVoice(){var l=evs(),s=$("vc").value;return s=="auto"?l[0]:l.filter(function(v){return v.name==s})[0]||l[0]}
 function fillV(){if(!say)return;var c=$("vc").value;var b=evs()[0];$("vc").innerHTML='<option value="auto">Best available'+(b?' ('+b.name.replace(/^Microsoft /,"").replace(/ - English.*$/,"").replace(/\s*Online \(Natural\)/," Natural")+')':'')+'</option>'+evs().map(function(v){return'<option value="'+v.name+'">'+v.name+'</option>'}).join("");$("vc").value=c}
-function autoSay(){if(movie)return;if($("au").checked)speak()}
+function autoSay(){if($("au").checked)speak()}
 function sparkle(){if(!$("sn").checked)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=="suspended")ac.resume();var n=[1047,1319,1568,2093,2637,3136,2637,3951],t=ac.currentTime;n.forEach(function(f,k){var o=ac.createOscillator(),g=ac.createGain(),s=t+k*.07;o.type=k%2?"triangle":"sine";o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.12,s+.01);g.gain.exponentialRampToValueAtTime(.001,s+.5);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+.55)})}catch(e){}}
 $("rd").onclick=function(){if(say&&say.speaking)stopSay();else speak()};
 if(!say){$("rd").style.display="none";$("au").parentNode.style.display="none";$("vc").parentNode.style.display="none"}else{fillV();say.onvoiceschanged=fillV;[300,1000,2500].forEach(function(t){setTimeout(fillV,t)});$("vc").onchange=speak}
@@ -2545,53 +2535,23 @@ var SHARE_URL="";
 function qrUrl(){if(SHARE_URL)return SHARE_URL;return/^https?:$/.test(location.protocol)&&!/claude|anthropic|claudeusercontent/i.test(location.hostname)?location.href.split("#")[0]:""}
 function drawQR(){var u=qrUrl(),a=$("qrurl");if(!u){[].forEach.call(document.querySelectorAll(".qr"),function(e){e.style.display="none"});return}a.textContent=u.replace("https://","");a.href=u;try{var q=qrcode(0,"M");q.addData(u);q.make();var n=q.getModuleCount(),m=3,s="",r,c;for(r=0;r<n;r++)for(c=0;c<n;c++)if(q.isDark(r,c))s+='<rect x="'+(c+m)+'" y="'+(r+m)+'" width="1.02" height="1.02"/>';$("qrbox").innerHTML='<svg viewBox="0 0 '+(n+2*m)+' '+(n+2*m)+'" role="img" aria-label="QR code to open this page" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><g fill="#2b2350">'+s+'</g></svg>'}catch(e){$("qrbox").style.display="none"}}
 drawQR();
-var movie=false;
-$("qrbox2").innerHTML=$("qrbox").innerHTML;$("qrurl2").textContent=$("qrurl").textContent;$("endsvg").innerHTML=document.querySelector("#intro svg").innerHTML;
-function sl(ms){return new Promise(function(r){setTimeout(r,ms)})}
-function sayP(t){return new Promise(function(res){var n=t.split(" ").length,done=false,fin=function(){if(!done){done=true;res()}};if(!say){sl(n*450+1500).then(res);return}say.cancel();var parts=t.match(/[^.!?]+[.!?]*/g).map(function(x){return x.trim()}).filter(Boolean),p=pickVoice();parts.forEach(function(s,k){var x=new SpeechSynthesisUtterance(s);if(p)x.voice=p;x.lang="en-US";x.rate=.9;x.pitch=1.05;if(k==parts.length-1)x.onend=x.onerror=fin;say.speak(x)});setTimeout(fin,n*700+4000)})}
-var mvId=0,mvMusic=false;
-function alive(id){return movie&&id===mvId}
-function exitFull(){try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen()}catch(e){}}
-async function runMovie(){var id=++mvId,saved=pref();mvMusic=mOn;movie=true;document.body.classList.add("movie");
-var i=$("intro");i.style.display="";i.classList.remove("hide");$("end").classList.remove("show");$("story").classList.remove("show");
-try{if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(function(){})}catch(e){}
-sparkle();music(true);try{if(saved)localStorage.setItem("wm-music",saved);else localStorage.removeItem("wm-music")}catch(e){}
-cancelAnimationFrame(anim);pos=0;cur=0;place(0);show(0);
-await sl(6500);if(!alive(id))return;
-i.classList.add("hide");setTimeout(function(){if(i.classList.contains("hide"))i.style.display="none"},650);$("story").classList.add("show");sparkle();await sayP(stext());if(!alive(id))return;await sl(1500);if(!alive(id))return;
-$("story").classList.remove("show");
-for(var k=0;k<5;k++){go(k);await sl(k==0?700:2900);if(!alive(id))return;await sayP(N[k].replace(" Tap Start over to go again.",""));if(!alive(id))return;await sl(2000);if(!alive(id))return}
-$("end").classList.add("show");sparkle();finishMovie();$("explore").focus()}
-// leave movie mode and hand the map back to the person, at the stop the movie was on
-function finishMovie(){mvId++;movie=false;document.body.classList.remove("movie");exitFull();if(mOn!==mvMusic)music(mvMusic)}
-function stopMovie(){if(!movie)return;finishMovie();stopSay();cancelAnimationFrame(anim);pos=S[cur].l;place(pos);show(cur);
-var i=$("intro");i.classList.add("hide");i.style.display="none";$("story").classList.remove("show");$("end").classList.remove("show")}
-$("movie").onclick=runMovie;
-$("stopmv").onclick=function(){stopMovie();$("nx").focus()};
-$("explore").onclick=function(){$("end").classList.remove("show");stopSay();go(0)};
-$("again").onclick=function(){runMovie()};
-// tapping a stop during the movie takes over: the movie stops and that stop opens
-$("stops").addEventListener("click",function(){if(movie)stopMovie()},true);
-$("stops").addEventListener("keydown",function(e){if(movie&&(e.key=="Enter"||e.key==" "))stopMovie()},true);
-document.addEventListener("keydown",function(e){if(movie&&e.key=="Escape")stopMovie()});
 function stext(){return[].map.call(document.querySelectorAll("#story .tx"),function(e){return e.textContent}).join(" ")}
 $("begin").onclick=function(){var i=$("intro");sparkle();if(pref()!="off")music(true);$("story").classList.add("show");i.classList.add("hide");setTimeout(function(){i.style.display="none"},650);stopSay();if($("au").checked)speak(stext())};
 $("srd").onclick=function(){if(say&&say.speaking)stopSay();else speak(stext())};
 $("sgo").onclick=function(){stopSay();sparkle();$("story").classList.remove("show");autoSay()};
 if(!say)$("srd").style.display="none";
 pos=0;place(0);show(0);
-// Shortcuts from the main page: #start=map | music | read | movie
-(function(){var m=(location.hash.match(/start=(map|music|read|movie)/)||[])[1];if(!m)return;
+// Shortcuts from the main page: #start=map | music | read
+(function(){var m=(location.hash.match(/start=(map|music|read)/)||[])[1];if(!m)return;
 try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
 function enterMap(){var i=$("intro");i.classList.add("hide");i.style.display="none";$("story").classList.remove("show")}
 if(m=="map"){enterMap();return}
-var L={music:"🎵 Tap to start the music",read:"🔊 Tap to hear the story",movie:"🎬 Tap to play the movie"};
+var L={music:"🎵 Tap to start the music",read:"🔊 Tap to hear the story"};
 var o=document.createElement("div");o.id="tapgo";o.innerHTML='<button class="go" type="button">'+L[m]+'</button>';document.body.appendChild(o);
 var b=o.querySelector("button");b.focus();
 b.onclick=function(){o.remove();
  if(m=="music"){music(true);enterMap()}
- else if(m=="read"){$("au").checked=true;$("begin").onclick()}
- else runMovie()}})();
+ else if(m=="read"){$("au").checked=true;$("begin").onclick()}}})();
 </script>
 </body>
 </html>
